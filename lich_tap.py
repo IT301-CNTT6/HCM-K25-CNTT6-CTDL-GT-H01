@@ -50,7 +50,7 @@ class LichTap:
                 self._lich_su.push(("huy",ma_hoi_vien, i))
                 self._lam_lai
                 return True
-        pass
+
 
     def hoan_tac(self):
         """Bỏ thao tác gần nhất, đưa danh sách về trạng thái trước thao tác đó, trả về mã hội viên.
@@ -67,7 +67,7 @@ class LichTap:
         elif loai == "huy":
             vi_tri = thao_tac[2]
             self.ds_tap.insert(vi_tri, ma_hoi_vien)
-        pass
+    
 
         #4.4
         self._lam_lai.push(thao_tac)
@@ -77,4 +77,15 @@ class LichTap:
         đẩy chính bộ đó vào _lich_su một lần, trả về mã hội viên. _lam_lai rỗng thì trả None."""
         if self._lam_lai.is_empty():
             return 
-        pass
+        thao_tac = self._lich_su.push()
+        loai = thao_tac[0]
+        ma_hoi_vien = thao_tac[1]
+
+        if loai == "dat":
+            self._lich_su.push()
+        elif loai ==  "huy":
+            vi_tri =thao_tac [2]
+            self._lich_su.push(vi_tri)
+
+        self._lich_su.push(thao_tac)
+        return ma_hoi_vien
