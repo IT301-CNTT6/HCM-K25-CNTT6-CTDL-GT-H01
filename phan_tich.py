@@ -12,8 +12,6 @@ def tim_hoi_vien(ds_hoi_vien, ma_hoi_vien):
             return i
     return None
 
-#
-
 
 def loc_trung(ds_hoi_vien):
     """Trả về list mã hội viên, bỏ các mã hội viên bị ghi trùng, giữ thứ tự lần xuất hiện đầu tiên."""
@@ -22,7 +20,6 @@ def loc_trung(ds_hoi_vien):
         if hoi_vien["ma_hoi_vien"] not in ket_qua:
             ket_qua.append(hoi_vien["ma_hoi_vien"])
     return ket_qua
-#
 
 
 def goi_het(ds_cho):
@@ -32,4 +29,4 @@ def goi_het(ds_cho):
         hoi_vien = ds_cho.pop(0)
         da_goi.append(hoi_vien["ma_hoi_vien"])
     return da_goi
-#
+
